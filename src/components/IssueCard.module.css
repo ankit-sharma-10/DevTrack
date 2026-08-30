@@ -1,0 +1,56 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: inherit;
+  transition: border-color 0.2s, background-color 0.2s;
+  gap: 0.5rem;
+}
+
+.card:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.id {
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.labels {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
