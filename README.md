@@ -1,16 +1,60 @@
-# React + Vite
+# DevTrack (PostHub)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+DevTrack is a modern, responsive issue tracking and project management application built with React and Vite. It provides a comprehensive set of features for agile teams to manage projects, track issues, and collaborate efficiently.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard**: Get a high-level overview of project statuses and recent issues.
+- **Project Management**: Create, view, and manage projects.
+- **Issue Tracking**: Create, read, update, and track issues within projects.
+- **Kanban Board**: Visualize workflow and track issue progress with interactive Kanban boards.
+- **Detailed Views**: Dive deep into project and issue details with dedicated pages.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19**: Component-based UI development.
+- **Vite**: Next-generation frontend tooling for fast development and building.
+- **React Router 7**: For declarative routing and data loading.
+- **CSS Modules**: For component-scoped styling.
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+Make sure you have Node.js installed on your machine.
+
+### Installation
+
+1. Clone the repository
+2. Navigate into the project directory
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running the Application
+
+To start the development server:
+
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:5173` (or another port if 5173 is in use).
+
+### Building for Production
+
+To build the application for production:
+
+```bash
+npm run build
+```
+
+This will create a `dist` directory with the compiled and minified assets.
+
+## Scripts
+
+- `npm run dev`: Starts the Vite development server.
+- `npm run build`: Bundles the application for production.
+- `npm run lint`: Runs ESLint to check for code quality and style issues.
+- `npm run preview`: Previews the production build locally.

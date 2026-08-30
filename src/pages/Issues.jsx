@@ -1,5 +1,6 @@
 import { useLoaderData, Form, useSubmit } from 'react-router-dom';
 import IssueCard from '../components/IssueCard';
+import Button from '../components/Button';
 import classes from './Issues.module.css';
 
 function Issues() {
@@ -64,9 +65,9 @@ function Issues() {
             ))}
           </select>
           
-          <button type="button" className="btn-secondary" onClick={() => submit(null)}>
+          <Button type="button" variant="secondary" onClick={() => submit(null)}>
             Clear Filters
-          </button>
+          </Button>
         </Form>
       </div>
 

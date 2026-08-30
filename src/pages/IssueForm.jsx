@@ -1,5 +1,6 @@
 import { useLoaderData, Form, useNavigate } from 'react-router-dom';
 import Modal from '../components/Modal';
+import Button from '../components/Button';
 import classes from './IssueForm.module.css';
 
 function IssueForm() {
@@ -76,12 +77,12 @@ function IssueForm() {
         </fieldset>
 
         <div className={classes.actions}>
-          <button type="button" onClick={cancelHandler} className="btn-secondary">
+          <Button variant="secondary" onClick={cancelHandler}>
             Cancel
-          </button>
-          <button type="submit" className="btn-primary">
+          </Button>
+          <Button type="submit" variant="primary">
             Create Issue
-          </button>
+          </Button>
         </div>
       </Form>
     </Modal>

@@ -1,11 +1,11 @@
 // Initial Mock Data
-let projects = [
+const defaultProjects = [
   { id: 'WEB', name: 'Website Redesign', key: 'WEB', description: 'Redesign the company marketing website.', status: 'Active' },
   { id: 'APP', name: 'Mobile App', key: 'APP', description: 'React Native mobile application.', status: 'Active' },
   { id: 'API', name: 'API Platform', key: 'API', description: 'Core API services for third party integrators.', status: 'Active' }
 ];
 
-let issues = [
+const defaultIssues = [
   { id: 'WEB-1', projectId: 'WEB', title: 'Fix mobile navigation', description: 'The mobile navigation overlaps the content on smaller screens.', status: 'In Progress', priority: 'High', labels: ['Bug', 'Frontend'] },
   { id: 'WEB-2', projectId: 'WEB', title: 'Improve landing page performance', description: 'Optimize images and lazy load components.', status: 'Todo', priority: 'Medium', labels: ['Performance', 'Frontend'] },
   { id: 'WEB-3', projectId: 'WEB', title: 'Add dark mode', description: 'Implement a dark mode toggle based on user preference.', status: 'Todo', priority: 'Low', labels: ['Feature', 'UI'] },
@@ -18,18 +18,68 @@ let issues = [
   { id: 'API-2', projectId: 'API', title: 'Add request logging', description: 'Log all incoming requests for audit purposes.', status: 'Todo', priority: 'Low', labels: ['Feature', 'Backend'] },
 ];
 
-let labels = ['Bug', 'Feature', 'Frontend', 'Backend', 'UI', 'Performance', 'Documentation'];
+const defaultLabels = ['Bug', 'Feature', 'Frontend', 'Backend', 'UI', 'Performance', 'Documentation'];
 
-let comments = [
+const defaultComments = [
   { id: 'c1', issueId: 'WEB-1', author: 'Alex', message: 'This happens below 768px.', timestamp: new Date(Date.now() - 86400000).toISOString() },
   { id: 'c2', issueId: 'WEB-1', author: 'Sam', message: 'I will take a look today.', timestamp: new Date(Date.now() - 3600000).toISOString() }
 ];
 
-let issueCounters = {
+const defaultIssueCounters = {
   'WEB': 5,
   'APP': 3,
   'API': 3
 };
+
+// State Variables
+let projects = [];
+let issues = [];
+let labels = [];
+let comments = [];
+let issueCounters = {};
+
+// Local Storage Keys
+const STORAGE_KEY = 'devtrack_data';
+
+// Load Data from Local Storage or fallback to defaults
+const loadData = () => {
+  const storedData = localStorage.getItem(STORAGE_KEY);
+  if (storedData) {
+    try {
+      const parsed = JSON.parse(storedData);
+      projects = parsed.projects || defaultProjects;
+      issues = parsed.issues || defaultIssues;
+      labels = parsed.labels || defaultLabels;
+      comments = parsed.comments || defaultComments;
+      issueCounters = parsed.issueCounters || defaultIssueCounters;
+      return;
+    } catch (e) {
+      console.error('Failed to parse local storage data', e);
+    }
+  }
+  
+  // Fallback
+  projects = [...defaultProjects];
+  issues = [...defaultIssues];
+  labels = [...defaultLabels];
+  comments = [...defaultComments];
+  issueCounters = { ...defaultIssueCounters };
+};
+
+// Save Data to Local Storage
+const saveData = () => {
+  const dataToStore = {
+    projects,
+    issues,
+    labels,
+    comments,
+    issueCounters
+  };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(dataToStore));
+};
+
+// Initialize
+loadData();
 
 // --- Store API ---
 
@@ -93,6 +143,7 @@ export const createIssue = async (issueData) => {
   };
   
   issues = [newIssue, ...issues];
+  saveData();
   return newIssue;
 };
 
@@ -103,12 +154,14 @@ export const updateIssue = async (issueId, updates) => {
     }
     return issue;
   });
+  saveData();
   return await getIssue(issueId);
 };
 
 export const deleteIssue = async (issueId) => {
   issues = issues.filter(i => i.id !== issueId);
   comments = comments.filter(c => c.issueId !== issueId);
+  saveData();
   return true;
 };
 
@@ -121,6 +174,7 @@ export const addComment = async (issueId, message) => {
     timestamp: new Date().toISOString()
   };
   comments = [...comments, newComment];
+  saveData();
   return newComment;
 };
 
@@ -151,6 +205,6 @@ export const createProject = async (projectData) => {
   
   projects = [newProject, ...projects];
   issueCounters[newId] = 1;
+  saveData();
   return newProject;
 };
-

@@ -1,5 +1,6 @@
 import { useLoaderData, NavLink, Outlet, Link } from 'react-router-dom';
 import IssueCard from '../components/IssueCard';
+import Button from '../components/Button';
 import classes from './ProjectDetail.module.css';
 
 function ProjectDetail() {
@@ -13,9 +14,9 @@ function ProjectDetail() {
           <h1 className={classes.projectName}>{project.name}</h1>
           <p className={classes.projectDesc}>{project.description}</p>
         </div>
-        <Link to="create-issue" className="btn-primary">
+        <Button to="create-issue" variant="primary">
           + New Issue
-        </Link>
+        </Button>
       </header>
 
       <nav className={classes.tabs}>

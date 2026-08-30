@@ -11,6 +11,7 @@ import Issues from './pages/Issues';
 import IssueDetail from './pages/IssueDetail';
 import IssueForm from './pages/IssueForm';
 import ProjectForm from './pages/ProjectForm';
+import ErrorBoundary from './components/ErrorBoundary';
 
 import { 
   dashboardLoader, 
@@ -30,6 +31,7 @@ const router = createBrowserRouter([
   {
     path: '/',
     element: <AppLayout />,
+    errorElement: <ErrorBoundary />,
     children: [
       {
         index: true,

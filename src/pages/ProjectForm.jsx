@@ -1,5 +1,6 @@
 import { Form, useNavigate } from 'react-router-dom';
 import Modal from '../components/Modal';
+import Button from '../components/Button';
 import classes from './ProjectForm.module.css';
 
 function ProjectForm() {
@@ -31,12 +32,12 @@ function ProjectForm() {
         </p>
 
         <div className={classes.actions}>
-          <button type="button" onClick={cancelHandler} className="btn-secondary">
+          <Button variant="secondary" onClick={cancelHandler}>
             Cancel
-          </button>
-          <button type="submit" className="btn-primary">
+          </Button>
+          <Button type="submit" variant="primary">
             Create Project
-          </button>
+          </Button>
         </div>
       </Form>
     </Modal>

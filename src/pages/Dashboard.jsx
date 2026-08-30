@@ -21,15 +21,15 @@ function Dashboard() {
           <p className={classes.statValue}>{summary.totalIssues}</p>
         </div>
         <div className={classes.statCard}>
-          <h3 className={classes.statTitle}>Todo</h3>
+          <h3 className={classes.statTitle}>Todo Issues</h3>
           <p className={classes.statValue}>{summary.todo}</p>
         </div>
         <div className={classes.statCard}>
-          <h3 className={classes.statTitle}>In Progress</h3>
+          <h3 className={classes.statTitle}>In Progress Issues</h3>
           <p className={classes.statValue}>{summary.inProgress}</p>
         </div>
         <div className={classes.statCard}>
-          <h3 className={classes.statTitle}>Done</h3>
+          <h3 className={classes.statTitle}>Done Issues</h3>
           <p className={classes.statValue}>{summary.done}</p>
         </div>
       </section>

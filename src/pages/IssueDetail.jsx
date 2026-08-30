@@ -1,5 +1,6 @@
 import { useLoaderData, Form, Link } from 'react-router-dom';
 import { StatusBadge, PriorityBadge, LabelBadge } from '../components/Badges';
+import Button from '../components/Button';
 import classes from './IssueDetail.module.css';
 
 function IssueDetail() {
@@ -54,7 +55,7 @@ function IssueDetail() {
                 required 
               />
               <div className={classes.commentActions}>
-                <button type="submit" className="btn-primary">Comment</button>
+                <Button type="submit" variant="primary">Comment</Button>
               </div>
             </Form>
           </div>
