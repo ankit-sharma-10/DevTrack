@@ -1,4 +1,4 @@
-# DevTrack (PostHub)
+# DevTrack
 
 DevTrack is a modern, responsive issue tracking and project management application built with React and Vite. It provides a comprehensive set of features for agile teams to manage projects, track issues, and collaborate efficiently.
 
